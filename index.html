@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>mis Prigaoo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #f0f8ff, #d0e8ff);
+    }
+
+    /* Barra de navegación */
+    nav {
+      background-color: #0077cc;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Botones normales (desktop) */
+    .botones {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav button {
+      padding: 8px 15px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 4px #c99c00;
+      transition: all 0.2s;
+    }
+
+    nav button:hover {
+      background-color: #ffaa00;
+    }
+
+    nav button:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 #c99c00;
+    }
+
+    /* Media container */
+    .media-container {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 50px;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    video, audio {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h1, p {
+      text-align: center;
+      color: #0077cc;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      padding: 0 10px;
+    }
+
+    .sorpresa {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .sorpresa .btn {
+      width: 250px;
+      margin: 10px auto;
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 4px #c99c00;
+      background-color: #ffcc00;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sorpresa .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 #c99c00;
+    }
+
+    /* Drawer menu móvil */
+    .menu-icon {
+      display: none;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -250px;
+      width: 250px;
+      height: 100%;
+      background-color: #0077cc;
+      padding: 50px 20px;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+      flex-direction: column;
+      gap: 15px;
+      transition: right 0.3s ease;
+      z-index: 200;
+    }
+
+    .drawer button {
+      width: 100%;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .media-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 30px;
+      }
+
+      nav {
+        padding: 10px;
+      }
+
+      .botones {
+        display: none; /* Ocultamos botones en móvil */
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      .sorpresa .btn {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">La Pinche Familia</div>
+    <div class="botones">
+      <button onclick="window.open('https://www.biblia.es/biblia-online.php', '_blank')">Biblia</button>
+      <button onclick="window.open('https://meet.google.com', '_blank')">Llamarme</button>
+      <button onclick="window.open('https://www.bibliaon.com/es/devocional_diario/', '_blank')">Devocional</button>
+      <button onclick="window.open('https://www.netflix.com', '_blank')">Netflix</button>
+      <button onclick="window.open('https://www.youtube.com', '_blank')">YouTube</button>
+    </div>
+    <div class="menu-icon" id="menu-icon">&#9776;</div>
+  </nav>
+
+  <div class="drawer" id="drawer">
+    <button onclick="window.open('https://www.biblia.es/biblia-online.php', '_blank')">Biblia</button>
+    <button onclick="window.open('https://meet.google.com', '_blank')">Llamarme</button>
+    <button onclick="window.open('https://www.bibliaon.com/es/devocional_diario/', '_blank')">Devocional</button>
+    <button onclick="window.open('https://www.netflix.com', '_blank')">Netflix</button>
+    <button onclick="window.open('https://www.youtube.com', '_blank')">YouTube</button>
+  </div>
+
+  <h1>¡Hola, Pringaooo!</h1>
+  <p>Recuerda que soy su Chatgp versión humano, mi nombre es EmerChatgp</p>
+
+  <div class="media-container">
+    <div class="video-container">
+      <h2>¡Mira este video!</h2>
+      <video controls>
+        <source src="video.mp4" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+      </video>
+    </div>
+
+    <div class="audio-container">
+      <h2>¡Escucha este Louvor!</h2>
+      <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+        Tu navegador no soporta la reproducción de audio.
+      </audio>
+     
+    </div>
+  </div>
+
+  <div class="sorpresa">
+    <p id="mensaje">Pulsa el botón para ver un mensaje sorpresa 😊</p>
+    <button class="btn" id="boton">Mostrar mensaje</button>
+  </div>
+
+  <script>
+    const mensajes = [
+      "¡Eres increíble!",
+      "Jesus Te ama 😃",
+      "Recuerda sonreír y divertirte!",
+      "¡Amar el projimo como a ti mismo!"
+    ];
+
+    document.getElementById('boton').addEventListener('click', () => {
+      const m = mensajes[Math.floor(Math.random() * mensajes.length)];
+      document.getElementById('mensaje').textContent = m;
+    });
+
+    // Drawer móvil
+    const menuIcon = document.getElementById('menu-icon');
+    const drawer = document.getElementById('drawer');
+
+    menuIcon.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
